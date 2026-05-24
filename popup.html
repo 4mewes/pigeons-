@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 180px;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #fff;
+      color: #333;
+      margin: 0;
+    }
+    .control-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      margin-bottom: 4px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding-top: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    button:hover {
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="control-group">
+    <label>Population</label>
+    <input type="number" id="pigeon-count" min="0" max="100" value="5">
+  </div>
+
+  <div class="control-group">
+    <label>Renderer</label>
+    <select id="renderer-select">
+      <option value="PNGRenderer">PNG (Realistic)</option>
+      <option value="SVGRenderer">SVG (Stylized)</option>
+    </select>
+  </div>
+
+  <div class="control-group toggle-container">
+    <label style="margin: 0;">Show Zones</label>
+    <input type="checkbox" id="show-zones">
+  </div>
+
+  <button id="reload-btn">Update</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Pigeons!!!!",
+  "version": "1.0",
+  "description": "Unleashes pigeons onto every website you visit.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pigeon Settings"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": [
+        "PigeonConfig.js",
+        "MouseTracker.js",
+        "BreadCrumbManager.js",
+        "SVGRenderer.js",
+        "PNGRenderer.js",
+        "Pigeon.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "graphics/normalized/*/*.png"
+      ],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}
