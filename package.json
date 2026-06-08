@@ -1,0 +1,11 @@
+{
+  "name": "pigeons-extension",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node tools/package-extension.js build",
+    "validate:extension": "node tools/package-extension.js validate",
+    "zip:extension": "node tools/package-extension.js zip",
+    "prepare:store": "node tools/package-extension.js prepare"
+  }
+}

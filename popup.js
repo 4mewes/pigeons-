@@ -1,11 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const enabledToggle = document.getElementById('extension-enabled');
   const countInput = document.getElementById('pigeon-count');
   const rendererSelect = document.getElementById('renderer-select');
   const zonesToggle = document.getElementById('show-zones');
   const reloadBtn = document.getElementById('reload-btn');
 
   // Load initial values from storage
-  chrome.storage.local.get(['pigeonCount', 'showZones', 'renderer'], (result) => {
+  chrome.storage.local.get(['extensionEnabled', 'pigeonCount', 'showZones', 'renderer'], (result) => {
+    enabledToggle.checked = result.extensionEnabled !== false;
     if (result.pigeonCount !== undefined) {
       countInput.value = result.pigeonCount;
     }
@@ -15,6 +17,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (result.renderer !== undefined) {
       rendererSelect.value = result.renderer;
     }
+  });
+
+  // Handle extension toggle
+  enabledToggle.addEventListener('change', (e) => {
+    const enabled = e.target.checked;
+    chrome.storage.local.set({ extensionEnabled: enabled });
+    sendMessage({ type: 'TOGGLE_EXTENSION', enabled });
   });
 
   // Handle count change (just save, don't apply)

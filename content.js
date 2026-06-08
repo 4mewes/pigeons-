@@ -8,11 +8,15 @@
   let pigeons = [];
   let currentCount = 5;
   let currentRenderer = 'PNGRenderer';
+  let extensionEnabled = true;
+  let extensionActive = false;
   let showZones = false;
   let debugOverlay = null;
   let breadCrumbManager = null;
 
   function spawnPigeons(count, rendererName) {
+    if (!extensionActive) return;
+
     console.log(`Pigeons!!!! Clearing existing ${pigeons.length} pigeons and spawning ${count} new ones with ${rendererName}.`);
     pigeons.forEach(p => p.destroy());
     pigeons = [];
@@ -38,12 +42,49 @@
     }
   }
 
+  function removeDebugOverlay() {
+    if (!debugOverlay) return;
+    debugOverlay.remove();
+    debugOverlay = null;
+  }
+
+  function activateExtension() {
+    if (extensionActive) return;
+    extensionActive = true;
+
+    if (window.BreadCrumbManager) {
+      if (!breadCrumbManager) {
+        breadCrumbManager = new window.BreadCrumbManager(window.PIGEON_CONFIG);
+      }
+      breadCrumbManager.init();
+    }
+
+    spawnPigeons(currentCount, currentRenderer);
+  }
+
+  function deactivateExtension() {
+    if (!extensionActive) return;
+    extensionActive = false;
+
+    pigeons.forEach(p => p.destroy());
+    pigeons = [];
+
+    if (breadCrumbManager) breadCrumbManager.destroy();
+    removeDebugOverlay();
+  }
+
+  function setExtensionEnabled(enabled) {
+    extensionEnabled = enabled;
+    if (extensionEnabled) {
+      activateExtension();
+    } else {
+      deactivateExtension();
+    }
+  }
+
   function updateDebugOverlay() {
     if (!showZones) {
-      if (debugOverlay) {
-        debugOverlay.remove();
-        debugOverlay = null;
-      }
+      removeDebugOverlay();
       return;
     }
 
@@ -91,18 +132,13 @@
   }
 
   function init() {
-    if (window.BreadCrumbManager) {
-      breadCrumbManager = new window.BreadCrumbManager(window.PIGEON_CONFIG);
-      breadCrumbManager.init();
-    }
-
     // Load initial settings
-    chrome.storage.local.get(['pigeonCount', 'showZones', 'renderer'], (result) => {
+    chrome.storage.local.get(['extensionEnabled', 'pigeonCount', 'showZones', 'renderer'], (result) => {
       console.log('Pigeons!!!! Initial settings loaded:', result);
       if (result.pigeonCount !== undefined) currentCount = result.pigeonCount;
       if (result.showZones !== undefined) showZones = result.showZones;
       if (result.renderer !== undefined) currentRenderer = result.renderer;
-      spawnPigeons(currentCount, currentRenderer);
+      setExtensionEnabled(result.extensionEnabled !== false);
     });
   }
 
@@ -117,10 +153,18 @@
     console.log('Pigeons!!!! Message received:', message);
     if (message.type === 'TOGGLE_ZONES') {
       showZones = message.enabled;
+    } else if (message.type === 'TOGGLE_EXTENSION') {
+      setExtensionEnabled(message.enabled);
     } else if (message.type === 'RELOAD') {
       currentCount = message.count;
       currentRenderer = message.renderer;
       spawnPigeons(currentCount, currentRenderer);
+    }
+  });
+
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName === 'local' && changes.extensionEnabled) {
+      setExtensionEnabled(changes.extensionEnabled.newValue !== false);
     }
   });
 
@@ -132,15 +176,17 @@
     lastTime = currentTime;
     const cappedDt = Math.max(0, Math.min(dt, 3.0));
 
-    if (breadCrumbManager) breadCrumbManager.update(cappedDt);
-    updateDebugOverlay();
+    if (extensionActive) {
+      if (breadCrumbManager) breadCrumbManager.update(cappedDt);
+      updateDebugOverlay();
 
-    try {
-      for (const p of pigeons) {
-        p.update(cappedDt);
+      try {
+        for (const p of pigeons) {
+          p.update(cappedDt);
+        }
+      } catch (e) {
+        console.error('Error in pigeon tick loop:', e);
       }
-    } catch (e) {
-      console.error('Error in pigeon tick loop:', e);
     }
     
     requestAnimationFrame(tick);

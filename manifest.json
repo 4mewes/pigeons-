@@ -3,14 +3,22 @@
   "name": "Pigeons!!!!",
   "version": "1.0",
   "description": "Unleashes pigeons onto every website you visit.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": ["storage"],
-  "host_permissions": [
-    "http://*/*",
-    "https://*/*"
-  ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Pigeon Settings"
+    "default_title": "Pigeon Settings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "content_scripts": [
     {
@@ -30,7 +38,18 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "graphics/normalized/*/*.png"
+        "graphics/normalized/walk1/walk1_0003.png",
+        "graphics/normalized/walk1/walk1_0007.png",
+        "graphics/normalized/walk1/walk1_0008.png",
+        "graphics/normalized/walk1/walk1_0009.png",
+        "graphics/normalized/walk1/walk1_0010.png",
+        "graphics/normalized/peck/peck_0001.png",
+        "graphics/normalized/peck/peck_0023.png",
+        "graphics/normalized/peck/peck_0027.png",
+        "graphics/normalized/peck/peck_0032.png",
+        "graphics/normalized/peck/peck_0049.png",
+        "graphics/normalized/pause1/pause1_0017.png",
+        "graphics/normalized/pause1/pause1_0018.png"
       ],
       "matches": ["http://*/*", "https://*/*"]
     }
