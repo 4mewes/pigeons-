@@ -21,7 +21,7 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    input[type="number"], select {
+    input[type="number"] {
       width: 100%;
       padding: 6px;
       box-sizing: border-box;
@@ -62,14 +62,6 @@
   <div class="control-group">
     <label>Population</label>
     <input type="number" id="pigeon-count" min="0" max="100" value="5">
-  </div>
-
-  <div class="control-group">
-    <label>Renderer</label>
-    <select id="renderer-select">
-      <option value="PNGRenderer">PNG (Realistic)</option>
-      <option value="SVGRenderer">SVG (Stylized)</option>
-    </select>
   </div>
 
   <div class="control-group toggle-container">

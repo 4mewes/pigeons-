@@ -7,22 +7,21 @@
 
   let pigeons = [];
   let currentCount = 5;
-  let currentRenderer = 'PNGRenderer';
   let extensionEnabled = true;
   let extensionActive = false;
   let showZones = false;
   let debugOverlay = null;
   let breadCrumbManager = null;
 
-  function spawnPigeons(count, rendererName) {
+  function spawnPigeons(count) {
     if (!extensionActive) return;
 
-    console.log(`Pigeons!!!! Clearing existing ${pigeons.length} pigeons and spawning ${count} new ones with ${rendererName}.`);
+    console.log(`Pigeons!!!! Clearing existing ${pigeons.length} pigeons and spawning ${count} new ones.`);
     pigeons.forEach(p => p.destroy());
     pigeons = [];
 
     try {
-      const RendererClass = window[rendererName];
+      const RendererClass = window.PNGRenderer;
       if (window.Pigeon && RendererClass) {
         for (let i = 0; i < count; i++) {
           pigeons.push(new window.Pigeon(
@@ -35,7 +34,7 @@
         }
         console.log(`Pigeons!!!! Successfully spawned ${pigeons.length} pigeons.`);
       } else {
-        console.error(`Pigeons!!!! Pigeon or ${rendererName} class missing. Check manifest loading order.`);
+        console.error('Pigeons!!!! Pigeon or PNGRenderer class missing. Check manifest loading order.');
       }
     } catch (e) {
       console.error('Pigeons!!!! Error spawning pigeons:', e);
@@ -59,7 +58,7 @@
       breadCrumbManager.init();
     }
 
-    spawnPigeons(currentCount, currentRenderer);
+    spawnPigeons(currentCount);
   }
 
   function deactivateExtension() {
@@ -133,11 +132,10 @@
 
   function init() {
     // Load initial settings
-    chrome.storage.local.get(['extensionEnabled', 'pigeonCount', 'showZones', 'renderer'], (result) => {
+    chrome.storage.local.get(['extensionEnabled', 'pigeonCount', 'showZones'], (result) => {
       console.log('Pigeons!!!! Initial settings loaded:', result);
       if (result.pigeonCount !== undefined) currentCount = result.pigeonCount;
       if (result.showZones !== undefined) showZones = result.showZones;
-      if (result.renderer !== undefined) currentRenderer = result.renderer;
       setExtensionEnabled(result.extensionEnabled !== false);
     });
   }
@@ -157,8 +155,7 @@
       setExtensionEnabled(message.enabled);
     } else if (message.type === 'RELOAD') {
       currentCount = message.count;
-      currentRenderer = message.renderer;
-      spawnPigeons(currentCount, currentRenderer);
+      spawnPigeons(currentCount);
     }
   });
 

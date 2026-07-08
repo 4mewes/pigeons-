@@ -27,7 +27,6 @@
         "PigeonConfig.js",
         "MouseTracker.js",
         "BreadCrumbManager.js",
-        "SVGRenderer.js",
         "PNGRenderer.js",
         "Pigeon.js",
         "content.js"
@@ -49,7 +48,16 @@
         "graphics/normalized/peck/peck_0032.png",
         "graphics/normalized/peck/peck_0049.png",
         "graphics/normalized/pause1/pause1_0017.png",
-        "graphics/normalized/pause1/pause1_0018.png"
+        "graphics/normalized/pause1/pause1_0018.png",
+        "graphics/normalized/fly/pigeon-soar_0034.png",
+        "graphics/normalized/fly/pigeon-soar_0047.png",
+        "graphics/normalized/fly/pigeon-soar_0049.png",
+        "graphics/normalized/fly/pigeon-soar_0052.png",
+        "graphics/normalized/fly/pigeon-soar_0053.png",
+        "graphics/normalized/fly/pigeon-soar_0054.png",
+        "graphics/normalized/fly/pigeon-soar_0055.png",
+        "graphics/normalized/fly/pigeon-soar_0056.png",
+        "graphics/normalized/fly/pigeon-soar_0057.png"
       ],
       "matches": ["http://*/*", "https://*/*"]
     }

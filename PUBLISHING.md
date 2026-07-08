@@ -24,7 +24,7 @@ The unpacked extension is created at `dist/extension`.
 2. Enable **Developer mode**.
 3. Click **Load unpacked** and select `dist/extension`.
 4. Open an HTTP or HTTPS page and confirm pigeons appear.
-5. Open the extension popup and test population, renderer, zones, and the extension-enabled toggle.
+5. Open the extension popup and test population, zones, and the extension-enabled toggle.
 6. Click pages to confirm bread crumbs appear and pigeons interact with them.
 
 Chrome GUI testing is still required because the CLI checks cannot execute the extension inside Chrome.
