@@ -47,6 +47,7 @@
       FLY_MIN: 50,
       FLY_MAX: 80,
       FLY_START_FRAME_COUNT: 3,
+      // Only the first few in-flight frames loop; later frames stay listed for packaging/source continuity but are too jumpy for the active loop.
       FLY_LOOP_FRAME_COUNT: 3,
       LANDING_FRAME_DURATION: 3,
       RESPAWN_COOLDOWN_MIN: 120,

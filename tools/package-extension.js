@@ -273,6 +273,17 @@ function validatePackagedFiles(baseDir, files, errors, checkAllFiles) {
   }
 }
 
+function validateSourceRendererFiles(baseDir, files, warnings) {
+  const packagedFiles = new Set(files);
+  const sourceRendererFiles = walkFiles(baseDir).filter(file => /^[^/]+Renderer\.js$/.test(file));
+
+  for (const relative of sourceRendererFiles) {
+    if (!packagedFiles.has(relative)) {
+      warnings.push(`Source renderer is not packaged: ${relative}. Remove/archive it or list it in manifest.json.`);
+    }
+  }
+}
+
 function validateJavaScript(baseDir, files, errors) {
   for (const relative of files.filter(file => file.endsWith('.js'))) {
     const result = spawnSync(process.execPath, ['--check', path.join(baseDir, relative)], {
@@ -286,6 +297,7 @@ function validateJavaScript(baseDir, files, errors) {
 
 function validatePackage(baseDir, checkAllFiles) {
   const errors = [];
+  const warnings = [];
   let manifest;
 
   try {
@@ -299,6 +311,7 @@ function validatePackage(baseDir, checkAllFiles) {
     validateManifest(manifest, errors);
     files = collectPackageFiles(baseDir, manifest, errors);
     validatePackagedFiles(baseDir, files, errors, checkAllFiles);
+    validateSourceRendererFiles(baseDir, files, warnings);
     validateJavaScript(baseDir, files, errors);
   }
 
@@ -306,8 +319,12 @@ function validatePackage(baseDir, checkAllFiles) {
     throw new Error(`Extension validation failed:\n- ${errors.join('\n- ')}`);
   }
 
+  for (const warning of warnings) {
+    console.warn(`Warning: ${warning}`);
+  }
+
   console.log(`Validated ${files.length} packaged files in ${path.relative(ROOT, baseDir) || '.'}.`);
-  return { manifest, files };
+  return { manifest, files, warnings };
 }
 
 function buildPackage() {
